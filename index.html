@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام توظيف الفندق</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo">N</div>
+                <div>
+                    <p class="brand-subtitle">Novotal Hotel Talent</p>
+                    <h1>نظام توظيف الفندق</h1>
+                </div>
+            </div>
+            <nav class="topbar-nav">
+                <button class="tab-button active" data-target="application">تقديم طلب</button>
+                <button class="tab-button" data-target="dashboard">لوحة الإدارة</button>
+            </nav>
+        </header>
+
+        <div class="workspace">
+            <aside class="sidebar-card">
+                <div class="sidebar-head">
+                    <p class="sidebar-title">مرحبا بك</p>
+                    <p class="sidebar-desc">اختر بين إرسال طلب جديد أو مراقبة الطلبات الحالية عبر لوحة التحكم.</p>
+                </div>
+                <div class="sidebar-info">
+                    <div>
+                        <span>سريع</span>
+                        <p>نموذج تقديم واضح ومرن.</p>
+                    </div>
+                    <div>
+                        <span>آمن</span>
+                        <p>نظام خاص للمديرين فقط.</p>
+                    </div>
+                    <div>
+                        <span>احترافي</span>
+                        <p>واجهة منظمة يمكن استخدامها بسهولة.</p>
+                    </div>
+                </div>
+                <div class="sidebar-footer">
+                    <p>يمكنك فتح النموذج الآن وإضافة بيانات التقديم مباشرة.</p>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <section id="application" class="tab-panel active">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div>
+                                <p class="section-label">نموذج التوظيف</p>
+                                <h2>املأ بيانات مقدم الطلب</h2>
+                            </div>
+                            <p class="section-note">جميع الطلبات تُحفظ في المتصفح ويمكن تنزيلها لاحقاً.</p>
+                        </div>
+
+                        <form id="applicationForm" class="form-grid">
+                            <div class="field-group">
+                                <label>رقم الموظف (اختياري)</label>
+                                <input type="text" id="employeeId" placeholder="مثال: NOV-001">
+                            </div>
+                            <div class="field-group">
+                                <label>الاسم الكامل *</label>
+                                <input type="text" id="name" required placeholder="مثال: أحمد علي">
+                            </div>
+                            <div class="field-group">
+                                <label>رقم الهاتف *</label>
+                                <input type="text" id="phone" required placeholder="مثال: 01123456789">
+                            </div>
+                            <div class="field-group">
+                                <label>البريد الإلكتروني</label>
+                                <input type="email" id="email" placeholder="name@example.com">
+                            </div>
+                            <div class="field-group">
+                                <label>الوظيفة المطلوبة</label>
+                                <select id="position">
+                                    <option value="Receptionist">Receptionist</option>
+                                    <option value="Housekeeping">Housekeeping</option>
+                                    <option value="Manager">Manager</option>
+                                    <option value="Kitchen Staff">Kitchen Staff</option>
+                                    <option value="IT Support">IT Support</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>سنوات الخبرة</label>
+                                <input type="number" id="experience" min="0" max="40" value="0">
+                            </div>
+                            <div class="field-group full-width">
+                                <label>ملاحظات</label>
+                                <textarea id="notes" rows="5" placeholder="أضف أي معلومات إضافية"></textarea>
+                            </div>
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn-primary">إرسال الطلب</button>
+                                <p id="applicationMessage" class="message"></p>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section id="dashboard" class="tab-panel">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div>
+                                <p class="section-label">لوحة الإدارة</p>
+                                <h2>تحكم شامل في الطلبات</h2>
+                            </div>
+                            <p class="section-note">إدخل كلمة المرور للوصول إلى البيانات وإدارة التقارير.</p>
+                        </div>
+
+                        <div class="dashboard-auth">
+                            <label>كلمة مرور المدير</label>
+                            <div class="auth-row">
+                                <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور">
+                                <button id="loginButton" class="btn-secondary">دخول</button>
+                            </div>
+                            <p id="loginMessage" class="message"></p>
+                        </div>
+
+                        <div id="adminPanel" class="admin-panel hidden">
+                            <div class="stats-grid">
+                                <div class="stat-card dashboard-stat">
+                                    <span id="totalApplicants">0</span>
+                                    <p>إجمالي المتقدمين</p>
+                                </div>
+                                <div class="stat-card dashboard-stat">
+                                    <span id="popularPosition">N/A</span>
+                                    <p>الوظيفة الأكثر طلباً</p>
+                                </div>
+                                <div class="stat-card dashboard-stat">
+                                    <span id="avgExperience">0</span>
+                                    <p>متوسط الخبرة</p>
+                                </div>
+                            </div>
+
+                            <div class="search-row">
+                                <input type="text" id="searchQuery" placeholder="ابحث بالرقم أو الاسم أو الوظيفة">
+                                <button id="searchButton" class="btn-secondary">بحث</button>
+                                <button id="resetButton" class="btn-neutral">عرض الكل</button>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table id="recordsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم الموظف</th>
+                                            <th>الاسم</th>
+                                            <th>الهاتف</th>
+                                            <th>البريد</th>
+                                            <th>الوظيفة</th>
+                                            <th>الخبرة</th>
+                                            <th>ملاحظات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+                            <div class="action-row">
+                                <button id="downloadCsv" class="btn-primary">تنزيل CSV</button>
+                                <button id="logoutButton" class="btn-secondary">تسجيل خروج</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
